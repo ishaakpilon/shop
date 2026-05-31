@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PulseWear Store</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="pulse-field" aria-hidden="true">
+      <span class="pulse-line line-one"></span>
+      <span class="pulse-line line-two"></span>
+      <span class="pulse-line line-three"></span>
+      <span class="pulse-line line-four"></span>
+      <span class="pulse-burst burst-one"></span>
+      <span class="pulse-burst burst-two"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#home">PulseWear</a>
+      <nav aria-label="Hoofdnavigatie">
+        <a href="#collecties">Collecties</a>
+        <a href="#producten">Shop</a>
+        <a href="#checkout">Betalen</a>
+        <a href="#owner-login">Eigenaar login</a>
+      </nav>
+      <button class="cart-button" id="cartToggle" type="button" aria-label="Open winkelwagen">
+        Winkelwagen <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Sport fashion store</p>
+          <h1>Zomer energie. Winter power.</h1>
+          <p>
+            Een flashy kledingwinkel-template met sportieve outfits, seizoenscollecties
+            en een werkende winkelwagen.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#producten">Shop nu</a>
+            <button class="ghost-link" id="seasonJump" type="button">Wissel seizoen</button>
+          </div>
+        </div>
+        <div class="hero-media" aria-label="Jonge sporters in kledingcollectie">
+          <img src="assets/hero-sport.png" alt="Jonge sporters in kleurrijke sportkleding" />
+        </div>
+      </section>
+
+      <section class="season-switch" id="collecties" aria-label="Seizoen kiezen">
+        <div>
+          <p class="eyebrow">Collecties</p>
+          <h2>Kies je editie</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Seizoen">
+          <button class="tab active" type="button" data-season="summer">Zomer editie</button>
+          <button class="tab" type="button" data-season="winter">Winter editie</button>
+        </div>
+      </section>
+
+      <section class="collection-banner">
+        <img src="assets/collections.png" alt="Zomer- en wintercollectie sportkleding" />
+        <div class="collection-text">
+          <p class="eyebrow" id="seasonLabel">Zomer editie</p>
+          <h2 id="seasonTitle">Licht, snel en klaar voor zon.</h2>
+          <p id="seasonText">
+            Ademend materiaal, frisse kleuren en outfits voor hardlopen, training en straatstijl.
+          </p>
+        </div>
+      </section>
+
+      <section class="shop-section" id="producten">
+        <div class="section-heading">
+          <p class="eyebrow">Shop</p>
+          <h2>Populaire items</h2>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="checkout-preview" id="checkout">
+        <div>
+          <p class="eyebrow">Checkout demo</p>
+          <h2>Betaalmethodes</h2>
+          <p>
+            Dit template toont betaalopties zoals grote webshops gebruiken. Het verwerkt
+            geen echte betalingen.
+          </p>
+        </div>
+        <div class="payment-strip" id="paymentStrip"></div>
+      </section>
+
+      <section class="owner-login" id="owner-login">
+        <div class="login-card">
+          <div>
+            <p class="eyebrow">Alleen eigenaar</p>
+            <h2>Dashboard login</h2>
+            <p>
+              Log in om omzet, orders, winkelwagenwaarde en populaire producten te bekijken.
+            </p>
+          </div>
+          <form class="login-form" id="ownerLoginForm">
+            <label>
+              Gebruikersnaam
+              <input id="ownerUser" type="text" autocomplete="username" placeholder="eigenaar" />
+            </label>
+            <label>
+              Wachtwoord
+              <input id="ownerPassword" type="password" autocomplete="current-password" placeholder="demo123" />
+            </label>
+            <button class="checkout-button" type="submit">Inloggen</button>
+            <p class="demo-note" id="loginMessage">Demo login: eigenaar / demo123</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="owner-dashboard locked" id="dashboard" aria-hidden="true">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Eigenaar panel</p>
+            <h2>Dashboard</h2>
+          </div>
+          <div class="dashboard-actions">
+            <button class="ghost-link" id="resetDashboard" type="button">Reset demo data</button>
+            <button class="ghost-link" id="ownerLogout" type="button">Uitloggen</button>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <article class="metric-card">
+            <span>Omzet demo</span>
+            <strong id="dashRevenue">&euro;0,00</strong>
+          </article>
+          <article class="metric-card">
+            <span>Orders</span>
+            <strong id="dashOrders">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Items verkocht</span>
+            <strong id="dashItems">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Winkelwagenwaarde</span>
+            <strong id="dashCart">&euro;0,00</strong>
+          </article>
+        </div>
+        <div class="dashboard-panels">
+          <article class="dashboard-panel">
+            <h3>Populaire producten</h3>
+            <div id="dashProducts" class="dashboard-list"></div>
+          </article>
+          <article class="dashboard-panel">
+            <h3>Laatste orders</h3>
+            <div id="dashOrdersList" class="dashboard-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel" aria-label="Winkelwagen">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Jouw bestelling</p>
+          <h2>Winkelwagen</h2>
+        </div>
+        <button class="icon-button" id="cartClose" type="button" aria-label="Sluit winkelwagen">x</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotaal</span>
+          <strong id="subtotal">€0,00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Verzending</span>
+          <strong id="shipping">Gratis</strong>
+        </div>
+        <div class="summary-row">
+          <span>BTW 21% inbegrepen</span>
+          <strong id="vat">&euro;0,00</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Totaal</span>
+          <strong id="total">€0,00</strong>
+        </div>
+
+        <fieldset class="payment-box">
+          <legend>Betaal met</legend>
+          <label><input type="radio" name="payment" checked /> iDEAL</label>
+          <label><input type="radio" name="payment" /> Creditcard</label>
+          <label><input type="radio" name="payment" /> PayPal</label>
+          <label><input type="radio" name="payment" /> Apple Pay</label>
+          <label><input type="radio" name="payment" /> Google Pay</label>
+          <label><input type="radio" name="payment" /> Klarna</label>
+          <label><input type="radio" name="payment" /> Bancontact</label>
+        </fieldset>
+
+        <button class="checkout-button" id="checkoutButton" type="button">Bestelling plaatsen</button>
+        <p class="demo-note" id="checkoutMessage">Demo checkout: geen echte betaling.</p>
+      </div>
+    </aside>
+
+    <section class="product-modal" id="productModal" aria-label="Product details" aria-hidden="true">
+      <div class="product-dialog">
+        <button class="icon-button modal-close" id="modalClose" type="button" aria-label="Sluit product">x</button>
+        <div class="detail-gallery">
+          <div class="detail-main-image">
+            <img id="detailImage" src="assets/collections.png" alt="" />
+          </div>
+          <div class="detail-thumbs" id="detailThumbs"></div>
+        </div>
+        <div class="detail-info">
+          <p class="eyebrow" id="detailSeason">Zomer editie</p>
+          <h2 id="detailName">Product</h2>
+          <p id="detailDescription"></p>
+          <div class="detail-price" id="detailPrice">&euro;0,00</div>
+          <p class="detail-tax">Inclusief 21% btw. Gratis verzending vanaf &euro;100.</p>
+          <div class="detail-actions">
+            <button class="checkout-button" id="detailAdd" type="button">Toevoegen aan winkelwagen</button>
+            <button class="ghost-link" id="detailZoom" type="button">Zoom foto</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="overlay" id="overlay"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
